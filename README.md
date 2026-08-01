@@ -81,7 +81,8 @@ streamlit run app.py
 
 Then open [http://localhost:8501](http://localhost:8501) in your browser.
 
-> **Screenshot:** *Add a screenshot of the running Streamlit app here.*
+> **Screenshot:**
+> ![Streamlit App Screenshot](results/app_screenshot.png)
 
 ---
 
