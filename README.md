@@ -14,24 +14,24 @@ SpamShield processes text messages through a trained NLP pipeline to detect spam
 
 ```
 spamshield-nlp-classifier/
-├── data/
-│   └── spam.csv                  # SMS Spam Collection dataset (5,572 messages)
-├── src/
-│   ├── train.py                  # Training pipeline
-│   ├── predict.py                # CLI prediction script
-│   └── utils.py                  # Shared text preprocessing
-├── app.py                        # Streamlit demo app
-├── model/
-│   ├── spam_classifier.pkl       # Trained Naive Bayes model
-│   └── vectorizer.pkl            # Fitted TF-IDF vectorizer
-├── results/
-│   ├── confusion_matrix.png      # Confusion matrix visualization
-│   └── metrics.txt               # Evaluation metrics
-├── report/
-│   └── SpamShield_Project_Report.md  # Full project report
-├── requirements.txt
-├── README.md
-└── .gitignore
+|-- data/
+|   \-- spam.csv                  # SMS Spam Collection dataset (5,572 messages)
+|-- src/
+|   |-- train.py                  # Training pipeline
+|   |-- predict.py                # CLI prediction script
+|   \-- utils.py                  # Shared text preprocessing
+|-- app.py                        # Streamlit demo app
+|-- model/
+|   |-- spam_classifier.pkl       # Trained Naive Bayes model
+|   \-- vectorizer.pkl            # Fitted TF-IDF vectorizer
+|-- results/
+|   |-- confusion_matrix.png      # Confusion matrix visualization
+|   \-- metrics.txt               # Evaluation metrics
+|-- report/
+|   \-- SpamShield_Project_Report.md  # Full project report
+|-- requirements.txt
+|-- README.md
+\-- .gitignore
 ```
 
 ---

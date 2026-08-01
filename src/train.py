@@ -26,14 +26,14 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import joblib
 
-# ── ensure src/ imports work regardless of how the script is invoked ──
+# -- ensure src/ imports work regardless of how the script is invoked --
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
 sys.path.insert(0, SCRIPT_DIR)
 
 from utils import clean_text
 
-# ── paths ──
+# -- paths --
 DATA_DIR = os.path.join(PROJECT_DIR, "data")
 MODEL_DIR = os.path.join(PROJECT_DIR, "model")
 RESULTS_DIR = os.path.join(PROJECT_DIR, "results")
@@ -63,7 +63,7 @@ def load_dataset():
     except Exception as e1:
         print(f"[WARN] Primary URL failed: {e1}")
         try:
-            print(f"[INFO] Trying mirror URL …")
+            print(f"[INFO] Trying mirror URL ...")
             df = pd.read_csv(mirror_url, encoding="latin-1")
             # Mirror has extra unnamed columns; keep only first two
             df = df.iloc[:, :2]
@@ -77,7 +77,7 @@ def load_dataset():
 
 
 def main():
-    # ── 1. Load data ──────────────────────────────────────────────────
+    # -- 1. Load data --------------------------------------------------
     df = load_dataset()
     print(f"\n[INFO] Dataset shape: {df.shape}")
     print(f"[INFO] Label distribution:\n{df['label'].value_counts().to_string()}")
@@ -93,10 +93,10 @@ def main():
     df.to_csv(local_csv, index=False)
     print(f"[INFO] Saved local copy -> {local_csv}")
 
-    # ── 2. Preprocess ─────────────────────────────────────────────────
+    # -- 2. Preprocess -------------------------------------------------
     df["clean"] = df["message"].apply(clean_text)
 
-    # ── 3. Train/test split ───────────────────────────────────────────
+    # -- 3. Train/test split -------------------------------------------
     X_train, X_test, y_train, y_test = train_test_split(
         df["clean"], df["label"],
         test_size=0.20,
@@ -105,17 +105,17 @@ def main():
     )
     print(f"\n[INFO] Train size: {len(X_train)}  |  Test size: {len(X_test)}")
 
-    # ── 4. TF-IDF Vectorization ──────────────────────────────────────
+    # -- 4. TF-IDF Vectorization --------------------------------------
     vectorizer = TfidfVectorizer(max_features=3000, stop_words="english")
     X_train_tfidf = vectorizer.fit_transform(X_train)
     X_test_tfidf = vectorizer.transform(X_test)
 
-    # ── 5. Train Multinomial Naive Bayes ─────────────────────────────
+    # -- 5. Train Multinomial Naive Bayes -----------------------------
     model = MultinomialNB()
     model.fit(X_train_tfidf, y_train)
     print("[INFO] Model trained.")
 
-    # ── 6. Evaluate ──────────────────────────────────────────────────
+    # -- 6. Evaluate --------------------------------------------------
     y_pred = model.predict(X_test_tfidf)
 
     acc = accuracy_score(y_test, y_pred)
@@ -142,11 +142,11 @@ def main():
         print("[WARN] Accuracy is 100% -- possible data leakage, check split.")
 
     metrics_path = os.path.join(RESULTS_DIR, "metrics.txt")
-    with open(metrics_path, "w") as f:
+    with open(metrics_path, "w", encoding="utf-8") as f:
         f.write(metrics_text)
     print(f"[INFO] Metrics saved -> {metrics_path}")
 
-    # ── 7. Confusion Matrix ──────────────────────────────────────────
+    # -- 7. Confusion Matrix ------------------------------------------
     cm = confusion_matrix(y_test, y_pred, labels=["ham", "spam"])
 
     fig, ax = plt.subplots(figsize=(6, 5))
@@ -162,7 +162,7 @@ def main():
     plt.close(fig)
     print(f"[INFO] Confusion matrix saved -> {cm_path}")
 
-    # ── 8. Save model & vectorizer ───────────────────────────────────
+    # -- 8. Save model & vectorizer -----------------------------------
     model_path = os.path.join(MODEL_DIR, "spam_classifier.pkl")
     vec_path = os.path.join(MODEL_DIR, "vectorizer.pkl")
     joblib.dump(model, model_path)

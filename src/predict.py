@@ -1,5 +1,5 @@
 """
-SpamShield — Prediction Script
+SpamShield -- Prediction Script
 Loads saved model + vectorizer, classifies a user-provided message,
 prints label and confidence percentage.
 """
@@ -8,7 +8,7 @@ import os
 import sys
 import joblib
 
-# ── ensure src/ imports work ──
+# -- ensure src/ imports work --
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
 sys.path.insert(0, SCRIPT_DIR)
@@ -50,7 +50,7 @@ def main():
         return
 
     # Interactive mode
-    print("SpamShield — Interactive Classifier")
+    print("SpamShield -- Interactive Classifier")
     print("Type a message and press Enter. Type 'quit' to exit.\n")
     while True:
         try:

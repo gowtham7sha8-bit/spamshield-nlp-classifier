@@ -2,7 +2,7 @@
 
 ## 1. Title & Objective
 
-**SpamShield** is an AI-powered spam classifier that uses Natural Language Processing (NLP) to distinguish between legitimate (ham) and spam SMS/email messages. The objective is to build an end-to-end machine learning pipeline — from data loading and preprocessing through model training, evaluation, and deployment as an interactive web app.
+**SpamShield** is an AI-powered spam classifier that uses Natural Language Processing (NLP) to distinguish between legitimate (ham) and spam SMS/email messages. The objective is to build an end-to-end machine learning pipeline -- from data loading and preprocessing through model training, evaluation, and deployment as an interactive web app.
 
 ---
 
@@ -28,7 +28,7 @@
 - **Class distribution:**
   - Ham (legitimate): **4,825** (86.6%)
   - Spam: **747** (13.4%)
-- **Format:** Tab-separated, two columns — `label` and `message`
+- **Format:** Tab-separated, two columns -- `label` and `message`
 
 The dataset is imbalanced, with spam comprising only ~13% of all messages.
 
@@ -43,7 +43,7 @@ Each message is cleaned by converting to lowercase, removing all punctuation and
 Messages are converted into numerical feature vectors using Term Frequency-Inverse Document Frequency (TF-IDF). This technique gives higher weight to words that appear frequently in a specific message but rarely across the entire dataset, capturing discriminative words like "free," "win," or "prize." We use a vocabulary limited to the top 3,000 features, with English stop words removed by scikit-learn's built-in list.
 
 ### Multinomial Naive Bayes Classifier
-We train a Multinomial Naive Bayes model, which works well with TF-IDF text features by modeling word occurrence probabilities for each class. It assumes features are conditionally independent given the class label — a simplification that works surprisingly well for text classification, especially on smaller datasets.
+We train a Multinomial Naive Bayes model, which works well with TF-IDF text features by modeling word occurrence probabilities for each class. It assumes features are conditionally independent given the class label -- a simplification that works surprisingly well for text classification, especially on smaller datasets.
 
 ### Train/Test Split
 The data is split 80/20 with stratified sampling (preserving the ham/spam ratio in both sets) and `random_state=42` for reproducibility. Training set: 4,457 messages; test set: 1,115 messages.
@@ -62,7 +62,7 @@ The data is split 80/20 with stratified sampling (preserving the ham/spam ratio 
 | F1 Score  | 0.8755 |
 
 - **Accuracy (97.04%):** The model correctly classifies over 97% of all messages.
-- **Precision (100%):** When the model predicts spam, it is always correct — zero false positives.
+- **Precision (100%):** When the model predicts spam, it is always correct -- zero false positives.
 - **Recall (77.85%):** The model catches about 78% of actual spam messages; 22% of spam slips through as ham.
 - **F1 Score (87.55%):** The harmonic mean of precision and recall, reflecting strong overall spam-detection performance.
 
@@ -92,7 +92,7 @@ SpamShield successfully demonstrates a complete NLP classification pipeline. Wit
 1. **English-only:** The model was trained exclusively on English SMS text and will not generalize to messages in other languages.
 2. **SMS-specific:** The training data consists of short SMS messages. The model may underperform on longer emails, phishing messages, or social media spam that use different linguistic patterns.
 3. **Static vocabulary:** The model uses a fixed 3,000-feature vocabulary. New spam tactics using novel words or obfuscation (e.g., "fr33", "w1n") may evade detection since our preprocessing strips digits.
-4. **No context awareness:** The model treats each message independently — it has no awareness of sender reputation, frequency, or metadata that could improve detection.
+4. **No context awareness:** The model treats each message independently -- it has no awareness of sender reputation, frequency, or metadata that could improve detection.
 5. **Recall trade-off:** While precision is perfect (no false positives), recall is 78%, meaning about 1 in 5 spam messages passes undetected. In production, ensemble methods or threshold tuning could improve recall.
 
 ---
